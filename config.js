@@ -5,5 +5,5 @@ window.CONFIG = {
   // Pour le statut en direct, il faut aussi avoir rejoint discord.gg/lanyard.
   discordId: "1105542852597002290",
 
-  github: "lololyeye",
+  github: "zero1fi",
 };
