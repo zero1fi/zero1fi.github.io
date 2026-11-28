@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zero, le portfolio</title>
+  <meta name="description" content="Yo, c'est zero. Mes apps, mes sites et mon jeu : gratuits, faits en France.">
+  <meta property="og:title" content="zero, dev français">
+  <meta property="og:description" content="Yo, c'est zero. Mes apps, mes sites et mon jeu : gratuits, faits en France.">
+  <meta property="og:url" content="https://lololyeye.github.io/">
+  <meta property="og:image" content="https://lololyeye.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lololyeye.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fondamento&family=Comic+Neue:ital,wght@0,700;1,700&family=Dela+Gothic+One&family=Nanum+Brush+Script&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Animations actives par défaut ; le bouton du pied de page les coupe et le choix est retenu.
+    let anim = "on";
+    try { anim = localStorage.getItem("anim") || "on"; } catch {}
+    if (anim === "on" && "IntersectionObserver" in window) document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><i></i><i></i><i></i><b lang="ko">제로</b></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top"><span>zero</span></a>
+    <nav>
+      <a class="bubble-link" href="#moi">Moi</a>
+      <a class="bubble-link" href="#projets">Projets</a>
+      <a class="bubble-link" href="#github">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Couverture -->
+    <section class="cover">
+      <div class="speedlines" aria-hidden="true"></div>
+      <p class="volume"><b>Vol. 1</b><span>Les projets</span></p>
+
+      <h1 aria-label="zero"><span>z</span><span>e</span><span>r</span><span>o</span></h1>
+
+      <div class="hero-art" data-speed="-0.08">
+        <div class="portrait"><img class="js-avatar" src="assets/avatar.png" alt="Photo de profil de zero"></div>
+      </div>
+
+      <p class="bubble right b1">Yo ! Moi c'est <strong>zero</strong>.</p>
+      <p class="bubble left b2">Ici, c'est tout ce que j'ai codé.</p>
+      <p class="bubble cri b3"><strong>Et c'est gratos !</strong></p>
+
+      <div class="cover-actions">
+        <a class="btn solid" href="#projets">Voir les projets</a>
+        <a class="btn" href="https://github.com/lololyeye" target="_blank" rel="noopener">Mon GitHub ↗</a>
+      </div>
+
+      <span class="sfx s1" data-speed="0.18" aria-hidden="true" lang="ko">팍!</span>
+      <span class="sfx s2" data-speed="-0.22" aria-hidden="true" lang="ko">두두두</span>
+    </section>
+
+    <div class="ribbon-wrap" aria-hidden="true"><div class="ribbon">
+      <div>
+        <span>Aoze</span><span>★</span><span>Windows Ultimate</span><span>★</span><span>ZERO</span><span>★</span><span>Cadence</span><span>★</span><span>Gramtele</span><span>★</span>
+        <span>Aoze</span><span>★</span><span>Windows Ultimate</span><span>★</span><span>ZERO</span><span>★</span><span>Cadence</span><span>★</span><span>Gramtele</span><span>★</span>
+      </div>
+    </div></div>
+
+    <!-- Moi -->
+    <section id="moi" class="section">
+      <h2 class="title anim slam"><small>Prologue</small>C'est qui, zero ?</h2>
+      <div class="about">
+        <div class="story">
+          <p class="cartouche anim pop">zero,<br>dev français.</p>
+          <p class="bubble left anim pop">Quand un outil me saoule, ou qu'il existe pas...</p>
+          <p class="bubble cri anim pop"><strong>Je le code moi-même !</strong></p>
+          <p class="bubble right anim pop">Gratos, open source quand je peux, et tes data restent chez toi.</p>
+          <ul class="chips anim from-left" aria-label="Technologies">
+            <li>TypeScript</li><li>Rust</li><li>C# / .NET</li><li>React</li><li>Tauri</li><li>Electron</li>
+          </ul>
+        </div>
+
+        <article class="discord anim from-right" aria-label="Carte Discord">
+          <div class="d-banner"></div>
+          <div class="d-body">
+            <div class="d-avatar">
+              <img class="js-avatar" src="assets/avatar.png" alt="">
+              <span class="d-status" id="d-status" data-status="none"></span>
+            </div>
+            <h3 id="d-name">zero</h3>
+            <p class="d-tag" id="d-tag">1fi</p>
+            <p class="d-sub" id="d-sub">Sur Discord depuis le 9 mai 2023</p>
+            <p class="d-custom" id="d-custom" hidden></p>
+            <div class="d-activity" id="d-activity" hidden>
+              <img id="d-act-img" alt="" hidden>
+              <div>
+                <p class="d-act-kind" id="d-act-kind"></p>
+                <p class="d-act-title" id="d-act-title"></p>
+                <p class="d-act-text" id="d-act-text"></p>
+              </div>
+            </div>
+            <button type="button" class="btn" id="d-copy">Copier mon tag</button>
+            <a class="btn solid" id="d-link" target="_blank" rel="noopener" hidden>Ouvrir mon profil Discord</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets" class="section">
+      <h2 class="title anim slam"><small>L'arc principal</small>Ce que j'ai ship</h2>
+
+      <!-- Aoze -->
+      <article class="chapter">
+        <header class="ch-head anim">
+          <span class="ch-num">Chapitre 1</span>
+          <h3>Aoze</h3>
+          <span class="sfx" aria-hidden="true" lang="ko">반짝</span>
+        </header>
+        <div class="page">
+          <figure class="frame wide anim from-left">
+            <div class="compare" style="--cut: 50%">
+              <img src="assets/aoze-apres.webp" alt="Image améliorée par Aoze">
+              <img class="before" src="assets/aoze-avant.jpg" alt="Image d'origine, petite et floue">
+              <span class="label l">Avant</span><span class="label r">Après Aoze</span>
+              <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+            </div>
+            <figcaption>Fais glisser pour comparer</figcaption>
+          </figure>
+          <div class="frame text anim from-right">
+            <p class="cartouche">Aoze,<br>le glow up de tes médias.</p>
+            <p class="bubble left">Clip tout pixelisé ? <strong>Un clic, c'est clean.</strong></p>
+            <p>Upscale, nettoyage, fluidité et compression pour tes images, GIF et clips. Tout tourne en local sur ton PC : rien n'est upload.</p>
+            <ul class="chips"><li>App Windows</li><li>Tauri</li><li>Rust</li><li>Open source</li></ul>
+            <p class="meta" data-repo="lololyeye/aoze"></p>
+            <div class="actions">
+              <a class="btn solid" href="https://aoze.fr/" target="_blank" rel="noopener">aoze.fr ↗</a>
+              <a class="btn" href="https://github.com/lololyeye/aoze" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Windows Ultimate -->
+      <article class="chapter flip">
+        <header class="ch-head anim">
+          <span class="ch-num">Chapitre 2</span>
+          <h3>Windows Ultimate</h3>
+          <span class="sfx" aria-hidden="true" lang="ko">두둥</span>
+        </header>
+        <div class="page">
+          <figure class="frame wide shot anim from-right">
+            <a href="https://lololyeye.github.io/WindowsUltimate/" target="_blank" rel="noopener"><img src="assets/winult.png" alt="Tableau de bord de Windows Ultimate"></a>
+            <figcaption>Vraie capture du dashboard</figcaption>
+          </figure>
+          <div class="frame text anim from-left">
+            <p class="cartouche">Windows Ultimate,<br>le debug de ton PC.</p>
+            <p class="bubble right">Ton PC lag ? <strong>On trouve d'abord le coupable.</strong></p>
+            <p>Il scanne ton Windows 11, t'explique ce qui le ralentit et applique seulement des réglages documentés et annulables, après ton OK. Zéro tweak placebo, et la sécu reste ON.</p>
+            <ul class="chips"><li>Windows 11</li><li>C#</li><li>.NET 10</li><li>Open source</li></ul>
+            <p class="meta" data-repo="lololyeye/WindowsUltimate"></p>
+            <div class="actions">
+              <a class="btn solid" href="https://lololyeye.github.io/WindowsUltimate/" target="_blank" rel="noopener">Voir le site ↗</a>
+              <a class="btn" href="https://github.com/lololyeye/WindowsUltimate" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ZERO -->
+      <article class="chapter">
+        <header class="ch-head anim">
+          <span class="ch-num">Chapitre 3</span>
+          <h3>ZERO</h3>
+          <span class="sfx" aria-hidden="true" lang="ko">쾅!</span>
+        </header>
+        <div class="page">
+          <figure class="frame wide burst anim zoom">
+            <div class="rays" aria-hidden="true"></div>
+            <img src="assets/zero.png" alt="Logo de ZERO">
+            <span class="float f1">8 thèmes</span>
+            <span class="float f2">31 plugins</span>
+            <span class="float f3">Tes wallpapers</span>
+          </figure>
+          <div class="frame text anim from-right">
+            <p class="cartouche">ZERO,<br>mon client Discord.</p>
+            <p class="bubble cri"><strong>Discord, à ta sauce !</strong></p>
+            <p>Léger et custom : thèmes, wallpapers, layouts et plugins (tous off par défaut). Il ne touche ni à ton mot de passe ni à ton token.</p>
+            <ul class="chips"><li>Windows</li><li>Linux</li><li>Electron</li><li>TypeScript</li></ul>
+            <p class="meta" data-repo="lololyeye/zero-client"></p>
+            <div class="actions">
+              <a class="btn solid" data-download="lololyeye/zero-client" data-match="Setup.*\.exe$" href="https://github.com/lololyeye/zero-client/releases/latest">⤓ Windows</a>
+              <a class="btn" data-download="lololyeye/zero-client" data-match="\.deb$" href="https://github.com/lololyeye/zero-client/releases/latest">⤓ Linux (.deb)</a>
+              <a class="btn" href="https://github.com/lololyeye/zero-client" target="_blank" rel="noopener">Code</a>
+            </div>
+            <p class="note">Projet indépendant, non affilié à Discord. Les clients modifiés sont une zone grise des conditions de Discord : à utiliser en connaissance de cause. Installeur non signé, Windows peut afficher un avertissement.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cadence -->
+      <article class="chapter flip">
+        <header class="ch-head anim">
+          <span class="ch-num">Chapitre 4</span>
+          <h3>Cadence</h3>
+          <span class="sfx" aria-hidden="true" lang="ko">딸깍</span>
+        </header>
+        <div class="page">
+          <figure class="frame wide arena anim from-right">
+            <button type="button" class="ball" id="ball" aria-label="Clique sur la balle">
+              <img src="assets/cadence.png" alt="">
+            </button>
+            <p class="counter"><b id="clicks">0</b> clics à la mano</p>
+            <figcaption id="click-hint">Spamme la balle. Cadence, lui, a été testé à 300 CPS.</figcaption>
+          </figure>
+          <div class="frame text anim from-left">
+            <p class="cartouche">Cadence,<br>l'autoclick bien réglé.</p>
+            <p class="bubble cri"><strong>Parry ! Plus vite ! Encore !</strong></p>
+            <p>Mon autoclicker pour Blade Ball, écrit en Rust, avec un HUD en jeu. Il envoie des clics normaux : pas de lecture mémoire, pas d'injection.</p>
+            <ul class="chips"><li>Blade Ball</li><li>Windows</li><li>Linux</li><li>Rust</li></ul>
+            <p class="meta" data-repo="lololyeye/cadence"></p>
+            <div class="actions">
+              <a class="btn solid" data-download="lololyeye/cadence" data-match="Windows\.zip$" href="https://github.com/lololyeye/cadence/releases/latest">⤓ Windows</a>
+              <a class="btn" data-download="lololyeye/cadence" data-match="\.deb$" href="https://github.com/lololyeye/cadence/releases/latest">⤓ Linux (.deb)</a>
+              <a class="btn" href="https://github.com/lololyeye/cadence" target="_blank" rel="noopener">Code</a>
+            </div>
+            <p class="note">Check les règles du jeu avant : un autoclick n'est pas autorisé partout.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gramtele -->
+      <article class="chapter">
+        <header class="ch-head anim">
+          <span class="ch-num">Chapitre 5</span>
+          <h3>Gramtele</h3>
+          <span class="sfx" aria-hidden="true" lang="ko">띠링</span>
+        </header>
+        <div class="page">
+          <figure class="frame wide shot anim from-left">
+            <a href="https://lololyeye.github.io/gramtele/" target="_blank" rel="noopener"><img src="assets/gramtele.png" alt="Conversation dans le jeu Gramtele"></a>
+            <figcaption>La messagerie du jeu</figcaption>
+          </figure>
+          <div class="frame text anim from-right">
+            <p class="cartouche">Gramtele,<br>joue au hacker.</p>
+            <p class="bubble left">NULL : « J'ai un petit taf pour toi. <strong>Bien payé.</strong> »</p>
+            <p>Un jeu d'enquête cyber dans ton navigateur : messagerie anonyme, vrai terminal, SQL, OSINT. 5 chapitres, 5 fins, rien à installer.</p>
+            <ul class="chips"><li>Dans le navigateur</li><li>Français et anglais</li><li>TypeScript</li></ul>
+            <div class="actions">
+              <a class="btn solid" href="https://lololyeye.github.io/gramtele/" target="_blank" rel="noopener">Jouer ↗</a>
+              <a class="btn" href="https://github.com/lololyeye/gramtele" target="_blank" rel="noopener">Code</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="github" class="section">
+      <h2 class="title anim slam"><small>Bonus</small>Mon GitHub</h2>
+      <p class="bubble left anim pop">Tout mon code est là. Va fouiller !</p>
+      <ul class="repos" id="repos"></ul>
+      <a class="btn solid" href="https://github.com/lololyeye" target="_blank" rel="noopener">github.com/lololyeye ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="rays" aria-hidden="true"></div>
+    <p class="bubble anim pop">GG, t'as tout lu !</p>
+    <p class="end">À suivre…</p>
+    <svg class="giant anim" viewBox="0 0 1000 250" role="img" aria-label="zero">
+      <text class="shadow" x="12" y="228" textLength="970" lengthAdjust="spacingAndGlyphs">ZERO</text>
+      <text class="face" x="2" y="218" textLength="970" lengthAdjust="spacingAndGlyphs">ZERO</text>
+    </svg>
+    <div class="foot-bar">
+      <nav>
+        <a href="#moi">Moi</a>
+        <a href="#projets">Projets</a>
+        <a href="https://github.com/lololyeye" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://aoze.fr/" target="_blank" rel="noopener">aoze.fr</a>
+      </nav>
+      <p>Codé en France</p>
+      <button type="button" class="btn" id="anim-toggle">Couper les animations</button>
+      <a class="btn" href="#top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
