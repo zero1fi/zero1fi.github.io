@@ -2,18 +2,23 @@ const { discordId, github } = window.CONFIG;
 const $ = (id) => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-// GitHub : réponses gardées 10 min pour ne pas épuiser la limite de l'API.
+// GitHub limite à 60 demandes par heure et par connexion : les réponses sont gardées 1 h,
+// et une ancienne réponse vaut mieux qu'une erreur.
 async function gh(path) {
   const key = "gh:" + path;
+  let hit;
+  try { hit = JSON.parse(localStorage.getItem(key)); } catch {}
+  if (hit && Date.now() - hit.at < 3600000) return hit.data;
   try {
-    const hit = JSON.parse(sessionStorage.getItem(key));
-    if (hit && Date.now() - hit.at < 600000) return hit.data;
-  } catch {}
-  const res = await fetch("https://api.github.com/" + path);
-  if (!res.ok) throw new Error(res.status);
-  const data = await res.json();
-  try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch {}
-  return data;
+    const res = await fetch("https://api.github.com/" + path);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch {}
+    return data;
+  } catch (error) {
+    if (hit) return hit.data;
+    throw error;
+  }
 }
 
 // Version et liens de téléchargement direct (sinon le lien vers la page des releases reste).
@@ -35,7 +40,9 @@ async function releaseInfo(repo) {
 async function loadRepos() {
   const list = $("repos");
   try {
-    const repos = await gh(`users/${github}/repos?per_page=100&sort=pushed`);
+    // Si GitHub refuse, on affiche la copie enregistrée avec le site (repos.json).
+    const repos = await gh(`users/${github}/repos?per_page=100&sort=pushed`)
+      .catch(async () => (await fetch("repos.json")).json());
     list.replaceChildren(...repos.filter((r) => !r.fork && r.name !== `${github}.github.io`).map((r) => {
       const a = document.createElement("a");
       Object.assign(a, { href: r.html_url, target: "_blank", rel: "noopener" });
@@ -47,7 +54,7 @@ async function loadRepos() {
       return li;
     }));
   } catch {
-    list.replaceChildren(el("li", tr("L'API GitHub fait la sieste. Le lien juste en dessous marche toujours.", "The GitHub API is napping. The link below still works.")));
+    list.replaceChildren(el("li", tr("Impossible de charger la liste. Le lien juste en dessous marche toujours.", "Couldn't load the list. The link below still works.")));
   }
 }
 loadRepos();
