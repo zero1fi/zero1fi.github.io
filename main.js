@@ -25,7 +25,7 @@ async function releaseInfo(repo) {
       if (asset) a.href = asset.browser_download_url;
     });
     const meta = document.querySelector(`.meta[data-repo="${repo}"]`);
-    if (meta) meta.textContent = `Dernière version : ${release.tag_name}`;
+    if (meta) meta.textContent = tr("Dernière version : ", "Latest version: ") + release.tag_name;
   } catch {}
 }
 
@@ -47,13 +47,16 @@ async function loadRepos() {
       return li;
     }));
   } catch {
-    list.replaceChildren(el("li", "L'API GitHub fait la sieste. Le lien juste en dessous marche toujours."));
+    list.replaceChildren(el("li", tr("L'API GitHub fait la sieste. Le lien juste en dessous marche toujours.", "The GitHub API is napping. The link below still works.")));
   }
 }
 loadRepos();
 
 // Discord en direct via Lanyard.
-const STATUS = { online: "En ligne", idle: "Absent", dnd: "Ne pas déranger", offline: "Hors ligne" };
+const STATUS = tr(
+  { online: "En ligne", idle: "Absent", dnd: "Ne pas déranger", offline: "Hors ligne" },
+  { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" },
+);
 
 function activityImage(a) {
   const img = a.assets?.large_image;
@@ -80,8 +83,8 @@ function render(d) {
 
   const game = d.activities.find((a) => a.type !== 4 && a.name !== "Spotify");
   const activity = d.listening_to_spotify
-    ? { kind: "Écoute Spotify", title: d.spotify.song, text: d.spotify.artist, img: d.spotify.album_art_url }
-    : game && { kind: "En ce moment", title: game.name, text: [game.details, game.state].filter(Boolean).join(", "), img: activityImage(game) };
+    ? { kind: tr("Écoute Spotify", "Listening on Spotify"), title: d.spotify.song, text: d.spotify.artist, img: d.spotify.album_art_url }
+    : game && { kind: tr("En ce moment", "Right now"), title: game.name, text: [game.details, game.state].filter(Boolean).join(", "), img: activityImage(game) };
   $("d-activity").hidden = !activity;
   if (!activity) return;
   $("d-act-kind").textContent = activity.kind;
@@ -111,11 +114,11 @@ $("d-copy").addEventListener("click", async () => {
   const button = $("d-copy");
   try {
     await navigator.clipboard.writeText($("d-tag").textContent);
-    button.textContent = "Copié !";
+    button.textContent = tr("Copié !", "Copied!");
   } catch {
-    button.textContent = `Mon tag : ${$("d-tag").textContent}`;
+    button.textContent = tr("Mon tag : ", "My tag: ") + $("d-tag").textContent;
   }
-  setTimeout(() => { button.textContent = "Copier mon tag"; }, 2000);
+  setTimeout(() => { button.textContent = tr("Copier mon tag", "Copy my tag"); }, 2000);
 });
 
 const animated = document.documentElement.classList.contains("js");
@@ -127,7 +130,7 @@ if (animated && window.Lenis) {
   requestAnimationFrame(frame);
 }
 
-$("anim-toggle").textContent = animated ? "Couper les animations" : "Activer les animations";
+$("anim-toggle").textContent = animated ? tr("Couper les animations", "Turn animations off") : tr("Activer les animations", "Turn animations on");
 $("anim-toggle").addEventListener("click", () => {
   try { localStorage.setItem("anim", animated ? "off" : "on"); } catch {}
   location.reload();

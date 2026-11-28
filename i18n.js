@@ -1,0 +1,103 @@
+// Langue : français si le navigateur est en français, anglais sinon.
+// « ?lang=en » ou « ?lang=fr » dans l'adresse force une langue.
+// La page est écrite en français ; ce fichier ne contient que les versions anglaises.
+(() => {
+  const forced = new URLSearchParams(location.search).get("lang");
+  const preferred = forced || (navigator.languages && navigator.languages[0]) || navigator.language || "fr";
+  const english = !preferred.toLowerCase().startsWith("fr");
+  window.tr = (fr, en) => (english ? en : fr);
+  if (!english) return;
+
+  // Clé : le texte français affiché. Valeur : le contenu anglais.
+  const TEXT = {
+    "Moi": "Me",
+    "Projets": "Projects",
+    "Les projets": "The projects",
+    "Yo ! Moi c'est zero.": "Yo! I'm <strong>zero</strong>.",
+    "Ici, c'est tout ce que j'ai codé.": "Here's everything I've coded.",
+    "Et c'est gratos !": "<strong>And it's free!</strong>",
+    "Voir les projets": "See the projects",
+    "Mon GitHub ↗": "My GitHub ↗",
+    "PrologueC'est qui, zero ?": "<small>Prologue</small>Who's zero?",
+    "zero,dev français.": "zero,<br>French dev.",
+    "Quand un outil me saoule, ou qu'il existe pas...": "When a tool annoys me, or doesn't exist...",
+    "Je le code moi-même !": "<strong>I code it myself!</strong>",
+    "Gratos, open source quand je peux, et tes data restent chez toi.": "Free, open source when I can, and your data stays with you.",
+    "Sur Discord depuis le 9 mai 2023": "On Discord since May 9, 2023",
+    "Copier mon tag": "Copy my tag",
+    "Ouvrir mon profil Discord": "Open my Discord profile",
+    "L'arc principalCe que j'ai ship": "<small>Main arc</small>What I shipped",
+    "Chapitre 1": "Chapter 1",
+    "Chapitre 2": "Chapter 2",
+    "Chapitre 3": "Chapter 3",
+    "Chapitre 4": "Chapter 4",
+    "Chapitre 5": "Chapter 5",
+    "Avant": "Before",
+    "Après Aoze": "After Aoze",
+    "Fais glisser pour comparer": "Drag to compare",
+    "Aoze,le glow up de tes médias.": "Aoze,<br>a glow up for your media.",
+    "Clip tout pixelisé ? Un clic, c'est clean.": "Pixelated clip? <strong>One click, it's clean.</strong>",
+    "Upscale, nettoyage, fluidité et compression pour tes images, GIF et clips. Tout tourne en local sur ton PC : rien n'est upload.": "Upscaling, cleanup, smooth motion and compression for your images, GIFs and clips. It all runs locally on your PC: nothing gets uploaded.",
+    "App Windows": "Windows app",
+    "Vraie capture du dashboard": "Real dashboard screenshot",
+    "Windows Ultimate,le debug de ton PC.": "Windows Ultimate,<br>a debugger for your PC.",
+    "Ton PC lag ? On trouve d'abord le coupable.": "PC lagging? <strong>Let's find the culprit first.</strong>",
+    "Il scanne ton Windows 11, t'explique ce qui le ralentit et applique seulement des réglages documentés et annulables, après ton OK. Zéro tweak placebo, et la sécu reste ON.": "It scans your Windows 11, explains what's slowing it down and only applies documented, reversible settings, once you say OK. No placebo tweaks, and security stays ON.",
+    "Voir le site ↗": "Visit the site ↗",
+    "8 thèmes": "8 themes",
+    "Tes wallpapers": "Your wallpapers",
+    "ZERO,mon client Discord.": "ZERO,<br>my Discord client.",
+    "Discord, à ta sauce !": "<strong>Discord, your way!</strong>",
+    "Léger et custom : thèmes, wallpapers, layouts et plugins (tous off par défaut). Il ne touche ni à ton mot de passe ni à ton token.": "Lightweight and custom: themes, wallpapers, layouts and plugins (all off by default). It never touches your password or your token.",
+    "Projet indépendant, non affilié à Discord. Les clients modifiés sont une zone grise des conditions de Discord : à utiliser en connaissance de cause. Installeur non signé, Windows peut afficher un avertissement.": "Independent project, not affiliated with Discord. Modified clients are a grey area under Discord's terms: use it knowing that. The installer isn't signed, so Windows may warn you.",
+    "clics à la mano": "<b id=\"clicks\">0</b> manual clicks",
+    "Spamme la balle. Cadence, lui, a été testé à 300 CPS.": "Spam the ball. Cadence was tested at 300 CPS.",
+    "Cadence,l'autoclick bien réglé.": "Cadence,<br>the finely tuned autoclicker.",
+    "Parry ! Plus vite ! Encore !": "<strong>Parry! Faster! Again!</strong>",
+    "Mon autoclicker pour Blade Ball, écrit en Rust, avec un HUD en jeu. Il envoie des clics normaux : pas de lecture mémoire, pas d'injection.": "My autoclicker for Blade Ball, written in Rust, with an in-game HUD. It sends normal clicks: no memory reading, no injection.",
+    "Check les règles du jeu avant : un autoclick n'est pas autorisé partout.": "Check the game's rules first: autoclickers aren't allowed everywhere.",
+    "La messagerie du jeu": "The in-game messenger",
+    "Gramtele,joue au hacker.": "Gramtele,<br>play the hacker.",
+    "NULL : « J'ai un petit taf pour toi. Bien payé. »": "NULL: “Got a little job for you. <strong>Pays well.</strong>”",
+    "Un jeu d'enquête cyber dans ton navigateur : messagerie anonyme, vrai terminal, SQL, OSINT. 5 chapitres, 5 fins, rien à installer.": "A cyber investigation game in your browser: anonymous messenger, real terminal, SQL, OSINT. 5 chapters, 5 endings, nothing to install.",
+    "Dans le navigateur": "In the browser",
+    "Français et anglais": "French and English",
+    "Jouer ↗": "Play ↗",
+    "BonusMon GitHub": "<small>Bonus</small>My GitHub",
+    "Tout mon code est là. Va fouiller !": "All my code is here. Go dig!",
+    "GG, t'as tout lu !": "GG, you read it all!",
+    "À suivre…": "To be continued…",
+    "Codé en France": "Coded in France",
+    "Couper les animations": "Turn animations off",
+    "Retour en haut ↑": "Back to top ↑",
+  };
+
+  const ATTRIBUTES = {
+    "Photo de profil de zero": "zero's profile picture",
+    "Carte Discord": "Discord card",
+    "Image améliorée par Aoze": "Image enhanced by Aoze",
+    "Image d'origine, petite et floue": "Original image, small and blurry",
+    "Comparer avant et après": "Compare before and after",
+    "Tableau de bord de Windows Ultimate": "Windows Ultimate dashboard",
+    "Logo de ZERO": "ZERO logo",
+    "Clique sur la balle": "Click the ball",
+    "Conversation dans le jeu Gramtele": "Conversation in the Gramtele game",
+  };
+
+  // Les espaces (insécables comprises) sont normalisés avant la comparaison.
+  const clean = (s) => s.replace(/\s+/g, " ").trim();
+
+  document.documentElement.lang = "en";
+  document.title = "zero, the portfolio";
+  document.querySelector('meta[name="description"]').content = "Yo, I'm zero. My apps, my sites and my game: free, made in France.";
+  document.querySelectorAll("h2, p, li, a, span, button, figcaption").forEach((node) => {
+    const value = TEXT[clean(node.textContent.replace(/^0(?= clics)/, ""))];
+    if (node.isConnected && value !== undefined) node.innerHTML = value;
+  });
+  document.querySelectorAll("[alt], [aria-label]").forEach((node) => {
+    ["alt", "aria-label"].forEach((name) => {
+      const value = ATTRIBUTES[node.getAttribute(name)];
+      if (value) node.setAttribute(name, value);
+    });
+  });
+})();
