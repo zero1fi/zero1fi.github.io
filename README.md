@@ -31,3 +31,7 @@ Tous droits réservés, voir `LICENSE`. Les pages juridiques sont à mettre à j
 ## Thème
 
 Clair par défaut ; le bouton en bas à droite passe en sombre (`theme.js`, `theme.css`).
+
+## Bande-son
+
+« in the pool » (The Dreamer Piano) est lue par le lecteur officiel YouTube, chargé seulement après l'accord du visiteur (`audio.js`). `track.js` est le relevé du rythme utilisé pour les animations : à refaire si le morceau change. Aucun fichier audio n'est publié.

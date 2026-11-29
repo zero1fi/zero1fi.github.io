@@ -132,34 +132,69 @@ const animated = document.documentElement.classList.contains("js");
 
 // Défilement fluide (absent si la bibliothèque ne charge pas).
 if (animated && window.Lenis) {
-  const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -104 } });
+  const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -84 } });
   const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
 
-// Barre de lecture, parallaxe de la couverture et bandeau qui avance avec le défilement.
+// Barre de lecture, parallaxe de la couverture, grands titres qui glissent et numéro de page.
 const progress = document.querySelector(".progress");
+const nav = document.querySelector(".nav");
+const folio = $("folio");
 const layers = animated ? [...document.querySelectorAll("[data-speed]")] : [];
-const ribbon = document.querySelector(".ribbon div");
-function onScroll() {
-  document.querySelector(".nav").classList.toggle("scrolled", scrollY > 30);
+const drifting = animated ? [...document.querySelectorAll("[data-drift]")] : [];
+const pages = [...document.querySelectorAll("[data-page]")];
+let waiting = false;
+function paint() {
+  waiting = false;
+  nav.classList.toggle("scrolled", scrollY > 30);
+  $("player").classList.toggle("on-cover", scrollY < innerHeight * 0.6);
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.clipPath = `inset(0 ${100 - (max > 0 ? (scrollY / max) * 100 : 0)}% 0 0)`;
-  if (scrollY >= innerHeight * 1.8) return;
-  layers.forEach((n) => { n.style.transform = `translateY(${scrollY * n.dataset.speed}px)`; });
-  if (animated) ribbon.style.transform = `translateX(${-(scrollY * 0.25) % (ribbon.scrollWidth / 2)}px)`;
+  const current = pages.filter((p) => p.getBoundingClientRect().top < innerHeight / 2).pop();
+  if (current) folio.textContent = current.dataset.page;
+  if (scrollY < innerHeight * 1.5) layers.forEach((n) => { n.style.transform = `translateY(${scrollY * n.dataset.speed}px)`; });
+  if (innerWidth <= 760) return; // sur téléphone, les titres restent calés
+  drifting.forEach((n) => {
+    const r = n.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    n.style.translate = `${(r.top - innerHeight * 0.4) * n.dataset.drift}px 0`;
+  });
+}
+function onScroll() {
+  if (waiting) return;
+  waiting = true;
+  requestAnimationFrame(paint);
 }
 addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+paint();
 
-// Les cases entrent en scène quand on arrive dessus.
+// Les cases entrent en scène quand on arrive dessus. Si la bande-son joue, elles tombent sur le temps.
+// On mesure leur position : un IntersectionObserver ignore les éléments encore masqués par clip-path.
 if (animated) {
-  const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("in");
-    seen.unobserve(e.target);
-  }), { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll(".anim").forEach((n) => seen.observe(n));
+  let pending = [...document.querySelectorAll(".anim")];
+  const show = (node) => {
+    if (!window.zbeat?.playing) return node.classList.add("in");
+    const go = () => node.classList.add("in");
+    window.zbeat.queue.push(go);
+    setTimeout(go, 600); // jamais d'attente longue, même dans un passage calme
+  };
+  let queued = false;
+  const reveal = () => {
+    queued = false;
+    const limit = innerHeight * 0.93;
+    pending = pending.filter((node) => {
+      const r = node.getBoundingClientRect();
+      if (r.top > limit || (!r.width && !r.height)) return true;
+      show(node);
+      return false;
+    });
+  };
+  const check = () => { if (!queued) { queued = true; requestAnimationFrame(reveal); } };
+  addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", check);
+  addEventListener("load", check);
+  reveal();
 }
 
 // Vignettes : changent la vue affichée dans la grande case du projet.
