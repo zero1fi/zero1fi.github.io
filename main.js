@@ -143,14 +143,17 @@ $("anim-toggle").addEventListener("click", () => {
   location.reload();
 });
 
-// Barre de lecture et parallaxe de la couverture.
+// Barre de lecture, parallaxe de la couverture et bandeau qui avance avec le défilement.
 const progress = document.querySelector(".progress");
 const layers = animated ? [...document.querySelectorAll("[data-speed]")] : [];
+const ribbon = document.querySelector(".ribbon div");
 function onScroll() {
   document.querySelector(".nav").classList.toggle("scrolled", scrollY > 30);
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  if (scrollY < innerHeight * 1.5) layers.forEach((n) => { n.style.transform = `translateY(${scrollY * n.dataset.speed}px)`; });
+  if (scrollY >= innerHeight * 1.8) return;
+  layers.forEach((n) => { n.style.transform = `translateY(${scrollY * n.dataset.speed}px)`; });
+  if (animated) ribbon.style.transform = `translateX(${-(scrollY * 0.25) % (ribbon.scrollWidth / 2)}px)`;
 }
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
@@ -161,9 +164,22 @@ if (animated) {
     if (!e.isIntersecting) return;
     e.target.classList.add("in");
     seen.unobserve(e.target);
-  }), { rootMargin: "0px 0px -8% 0px" });
+  }), { rootMargin: "0px 0px -6% 0px" });
   document.querySelectorAll(".anim").forEach((n) => seen.observe(n));
 }
+
+// Vignettes : changent la vue affichée dans la grande case du projet.
+document.querySelectorAll(".media").forEach((media) => {
+  const views = media.querySelectorAll(".view");
+  const buttons = media.querySelectorAll(".thumbs button");
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    views.forEach((v, j) => {
+      v.hidden = i !== j;
+      v.classList.toggle("turn", i === j);
+    });
+  }));
+});
 
 // Aoze : comparaison avant / après.
 document.querySelectorAll(".compare input").forEach((range) =>
@@ -175,7 +191,7 @@ $("ball").addEventListener("click", () => {
   $("clicks").textContent = ++clicks;
   if (!animated) return;
   const arena = $("ball").parentElement;
-  const hit = el("span", ["팍", "탁", "딱"][clicks % 3]);
+  const hit = el("span", ["カチ", "パン!", "ドン"][clicks % 3]);
   hit.className = "hit";
   hit.style.left = 15 + Math.random() * 65 + "%";
   hit.style.top = 15 + Math.random() * 55 + "%";

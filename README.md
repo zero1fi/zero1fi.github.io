@@ -19,3 +19,7 @@ gh api "users/zero1fi/repos?per_page=100&sort=pushed" --jq '[.[] | select(.fork=
 ```
 
 La page est en français ou en anglais selon la langue du navigateur (`?lang=en` ou `?lang=fr` pour forcer). Les textes anglais sont dans `i18n.js` : à mettre à jour quand un texte français change.
+
+Les captures des projets sont dans `assets/shots/` (une grande image et une vignette `-mini` par vue) : ce sont de vraies captures des applications.
+
+Les animations suivent le réglage « réduire les animations » du système ; le bouton du pied de page permet de choisir.
