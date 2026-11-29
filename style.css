@@ -257,6 +257,9 @@ h3 { font: 30px/1.2 var(--display); }
 button.btn { cursor: pointer; }
 button.btn:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--ink); }
 .footer :focus-visible { outline-color: var(--white); }
+.legal-links { width: min(1100px, 100%); margin: 26px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; font-size: 13px; color: #b5b2ab; }
+.legal-links a, .legal-links span { padding: 6px 0; }
+.legal-links a:hover { color: var(--white); }
 
 /* Apparitions discrètes, jouées une seule fois (seulement avec les animations activées) */
 .js .anim { opacity: 0; translate: 0 26px; transition: opacity .45s var(--ease), translate .45s var(--ease); }

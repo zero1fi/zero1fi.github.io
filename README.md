@@ -23,3 +23,7 @@ La page est en français ou en anglais selon la langue du navigateur (`?lang=en`
 Les captures des projets sont dans `assets/shots/` (une grande image et une vignette `-mini` par vue) : ce sont de vraies captures des applications.
 
 Les animations suivent le réglage « réduire les animations » du système ; le bouton du pied de page permet de choisir.
+
+## Droits
+
+Tous droits réservés, voir `LICENSE`. Les pages juridiques sont à mettre à jour dès qu'un service externe, un stockage ou une ressource tierce change.
