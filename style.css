@@ -261,7 +261,7 @@ button.btn:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--ink); }
 .legal-links a, .legal-links span { padding: 6px 0; }
 .legal-links a:hover { color: var(--white); }
 
-/* Apparitions discrètes, jouées une seule fois (seulement avec les animations activées) */
+/* Apparitions discrètes, jouées une seule fois (la classe js évite un contenu caché sans JavaScript) */
 .js .anim { opacity: 0; translate: 0 26px; transition: opacity .45s var(--ease), translate .45s var(--ease); }
 .js .anim.in { opacity: 1; translate: 0 0; }
 .js .page .text.anim { transition-delay: .08s; }
@@ -271,7 +271,6 @@ button.btn:hover { translate: 3px 3px; box-shadow: 2px 2px 0 var(--ink); }
 .js .ch-head.anim { translate: 0 0; clip-path: inset(0 100% -14px 0); transition: clip-path .55s var(--ease), opacity .2s; }
 .js .ch-head.anim.in { clip-path: inset(-40px -30px -14px -10px); }
 .js .ch-head.in .sfx { animation: slam .35s var(--snap) .3s backwards; }
-html:not(.js) *, html:not(.js) *::before, html:not(.js) *::after { transition: none !important; }
 
 @media (max-width: 1040px) {
   .toc { grid-template-columns: repeat(3, 1fr); }

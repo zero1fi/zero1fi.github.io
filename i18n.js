@@ -67,7 +67,6 @@
     "Propriété intellectuelle": "Intellectual property (FR)",
     "Confidentialité": "Privacy (FR)",
     "Licences et crédits": "Licences and credits (FR)",
-    "Couper les animations": "Turn animations off",
     "Retour en haut ↑": "Back to top ↑",
     "App Windows et site web": "Windows app and website",
     "App Windows 11 et site web": "Windows 11 app and website",

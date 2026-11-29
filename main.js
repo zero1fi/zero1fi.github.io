@@ -130,18 +130,12 @@ $("d-copy").addEventListener("click", async () => {
 
 const animated = document.documentElement.classList.contains("js");
 
-// Défilement fluide (absent si la bibliothèque ne charge pas ou si les animations sont réduites).
+// Défilement fluide (absent si la bibliothèque ne charge pas).
 if (animated && window.Lenis) {
   const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -90 } });
   const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
-
-$("anim-toggle").textContent = animated ? tr("Couper les animations", "Turn animations off") : tr("Activer les animations", "Turn animations on");
-$("anim-toggle").addEventListener("click", () => {
-  try { localStorage.setItem("anim", animated ? "off" : "on"); } catch {}
-  location.reload();
-});
 
 // Barre de lecture, parallaxe de la couverture et bandeau qui avance avec le défilement.
 const progress = document.querySelector(".progress");

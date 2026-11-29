@@ -22,12 +22,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Reggae+One&text=%E3%83%89%E3%83%B3%E3%82%B4%E3%82%AD%E3%83%A9%E3%83%83%E3%83%90%E3%83%BC%E3%82%AB%E3%83%81%E3%83%94%E3%82%B3%E3%83%91%E3%82%BC%E3%83%AD%E3%81%A4%E3%81%A5%E3%81%8F!&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Les animations suivent le réglage du système ; le bouton du pied de page permet de choisir.
+    // Les animations font partie de la direction artistique : elles sont toujours actives.
     (() => {
-      let choice = null, seen = false;
-      try { choice = localStorage.getItem("anim"); seen = sessionStorage.getItem("intro") === "1"; sessionStorage.setItem("intro", "1"); } catch {}
-      const on = choice ? choice === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (on && "IntersectionObserver" in window) document.documentElement.classList.add("js", ...(seen ? [] : ["first"]));
+      let seen = false;
+      try { seen = sessionStorage.getItem("intro") === "1"; sessionStorage.setItem("intro", "1"); } catch {}
+      if ("IntersectionObserver" in window) document.documentElement.classList.add("js", ...(seen ? [] : ["first"]));
     })();
   </script>
 </head>
@@ -340,7 +339,6 @@
         <a href="https://aoze.fr/" target="_blank" rel="noopener">aoze.fr</a>
       </nav>
       <p>Codé en France</p>
-      <button type="button" class="btn" id="anim-toggle">Couper les animations</button>
       <a class="btn" href="#top">Retour en haut ↑</a>
     </div>
     <nav class="legal-links" aria-label="Informations légales">
