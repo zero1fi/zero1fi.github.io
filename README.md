@@ -27,3 +27,7 @@ Les animations font partie de la direction artistique : elles sont toujours acti
 ## Droits
 
 Tous droits réservés, voir `LICENSE`. Les pages juridiques sont à mettre à jour dès qu'un service externe, un stockage ou une ressource tierce change.
+
+## Thème
+
+Clair par défaut ; le bouton en bas à droite passe en sombre (`theme.js`, `theme.css`).
