@@ -132,7 +132,7 @@ const animated = document.documentElement.classList.contains("js");
 
 // Défilement fluide (absent si la bibliothèque ne charge pas).
 if (animated && window.Lenis) {
-  const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -90 } });
+  const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -104 } });
   const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
@@ -144,7 +144,7 @@ const ribbon = document.querySelector(".ribbon div");
 function onScroll() {
   document.querySelector(".nav").classList.toggle("scrolled", scrollY > 30);
   const max = document.documentElement.scrollHeight - innerHeight;
-  progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  progress.style.clipPath = `inset(0 ${100 - (max > 0 ? (scrollY / max) * 100 : 0)}% 0 0)`;
   if (scrollY >= innerHeight * 1.8) return;
   layers.forEach((n) => { n.style.transform = `translateY(${scrollY * n.dataset.speed}px)`; });
   if (animated) ribbon.style.transform = `translateX(${-(scrollY * 0.25) % (ribbon.scrollWidth / 2)}px)`;
@@ -173,6 +173,17 @@ document.querySelectorAll(".media").forEach((media) => {
       v.classList.toggle("turn", i === j);
     });
   }));
+});
+
+// Le cordon de démarrage : une accélération de moteur, une seule fois par traction.
+let revving;
+$("cord").addEventListener("click", () => {
+  clearTimeout(revving);
+  const parts = [[$("cord"), "pulled"], [document.querySelector(".vroom"), "on"], [document.body, "revving"]];
+  parts.forEach(([node, name]) => node.classList.remove(name));
+  void document.body.offsetWidth; // relance les animations si on tire à nouveau
+  parts.forEach(([node, name]) => node.classList.add(name));
+  revving = setTimeout(() => parts.forEach(([node, name]) => node.classList.remove(name)), 950);
 });
 
 // Aoze : comparaison avant / après.

@@ -63,6 +63,16 @@
     "GG, t'as tout lu !": "GG, you read it all!",
     "À suivre…": "To be continued…",
     "Codé en France": "Coded in France",
+    "Tire !": "Pull!",
+    "Chasseur de bugs": "Bug hunter",
+    "Contrat avec le démon du bug": "Contract with the bug devil",
+    "Je lui donne": "I give it",
+    "mes nuits.": "my nights.",
+    "Il me donne": "It gives me",
+    "des idées de projets.": "project ideas.",
+    "Clause secrète": "Secret clause",
+    "ça marche toujours au deuxième essai.": "it always works on the second try.",
+    "Signé : zero": "Signed: zero",
     "Mentions légales": "Legal notice (FR)",
     "Propriété intellectuelle": "Intellectual property (FR)",
     "Confidentialité": "Privacy (FR)",
@@ -117,6 +127,8 @@
     "Clique sur la balle": "Click the ball",
     "Conversation dans le jeu Gramtele": "Conversation in the Gramtele game",
     "Informations légales": "Legal information",
+    "Contrat": "Contract",
+    "Tire le cordon": "Pull the cord",
     "Sommaire": "Chapters",
     "Autres vues": "Other views",
     "Avant et après": "Before and after",
@@ -141,9 +153,9 @@
   document.documentElement.lang = "en";
   document.title = "zero, the portfolio";
   document.querySelector('meta[name="description"]').content = "Yo, I'm zero. My apps, my sites and my game: free, made in France.";
-  document.querySelectorAll("h2, h4, p, li, a, span, small, button, figcaption").forEach((node) => {
+  document.querySelectorAll("h2, h4, p, li, a, span, small, button, figcaption, dt, dd").forEach((node) => {
     const value = TEXT[clean(node.textContent.replace(/^0(?= clics)/, ""))];
-    if (node.isConnected && value !== undefined) node.innerHTML = value;
+    if (node.isConnected && value !== undefined && !node.querySelector(".handle")) node.innerHTML = value;
   });
   document.querySelectorAll("[alt], [aria-label]").forEach((node) => {
     ["alt", "aria-label"].forEach((name) => {

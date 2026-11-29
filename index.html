@@ -19,8 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fondamento&family=Comic+Neue:ital,wght@0,700;1,700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&text=%E3%83%89%E3%83%B3%E3%82%B4%E3%82%AD%E3%83%A9%E3%83%83%E3%83%90%E3%83%BC%E3%82%AB%E3%83%81%E3%83%94%E3%82%B3%E3%83%91%E3%82%BC%E3%83%AD%E3%81%A4%E3%81%A5%E3%81%8F!&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reggae+One&text=%E3%83%89%E3%83%B3%E3%82%B4%E3%82%AD%E3%83%A9%E3%83%83%E3%83%90%E3%83%BC%E3%82%AB%E3%83%81%E3%83%94%E3%82%B3%E3%83%91%E3%82%BC%E3%83%AD%E3%81%A4%E3%81%A5%E3%81%8F!%E3%83%B4%E3%82%A5%E5%A5%91%E7%B4%84%E6%9B%B8%E5%85%AC%E5%AE%89%E7%AC%AC%EF%BC%81&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scroll.css">
   <script>
     // Les animations font partie de la direction artistique : elles sont toujours actives.
     (() => {
@@ -31,8 +32,9 @@
   </script>
 </head>
 <body>
-  <div class="intro" aria-hidden="true"><i></i><i></i><i></i><b lang="ja">ゼロ</b></div>
+  <div class="intro" aria-hidden="true"><i></i><i></i><b lang="ja">ヴゥン</b></div>
   <div class="progress" aria-hidden="true"></div>
+  <div class="vroom" aria-hidden="true"><span lang="ja">ヴヴヴン！</span></div>
 
   <header class="nav">
     <a class="logo" href="#top"><span>zero</span></a>
@@ -49,6 +51,7 @@
       <div class="speedlines" aria-hidden="true"></div>
       <p class="volume"><b>Vol. 1</b><span>Les projets</span></p>
       <p class="folio" aria-hidden="true">001</p>
+      <button type="button" class="cord" id="cord" aria-label="Tire le cordon"><span class="handle">Tire !</span></button>
 
       <h1 aria-label="zero"><span>z</span><span>e</span><span>r</span><span>o</span></h1>
 
@@ -91,7 +94,7 @@
         </div>
 
         <article class="discord anim from-right" aria-label="Carte Discord">
-          <div class="d-banner"></div>
+          <div class="d-banner"><span>Chasseur de bugs</span><b lang="ja" aria-hidden="true">公安</b></div>
           <div class="d-body">
             <div class="d-avatar">
               <img class="js-avatar" src="assets/avatar.png" alt="">
@@ -114,6 +117,17 @@
           </div>
         </article>
       </div>
+
+      <aside class="contract anim" aria-label="Contrat">
+        <p class="seal" lang="ja" aria-hidden="true">契約</p>
+        <p class="contract-head">Contrat avec le démon du bug</p>
+        <dl>
+          <div><dt>Je lui donne</dt><dd>mes nuits.</dd></div>
+          <div><dt>Il me donne</dt><dd>des idées de projets.</dd></div>
+          <div><dt>Clause secrète</dt><dd>ça marche toujours au deuxième essai.</dd></div>
+        </dl>
+        <p class="signature">Signé : zero</p>
+      </aside>
     </section>
 
     <!-- Projets -->
