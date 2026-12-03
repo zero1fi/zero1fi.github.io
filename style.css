@@ -117,7 +117,8 @@ h1 .r { color: #0d0b0c; text-shadow: .035em .035em 0 #ebe5d8; }
 .js.first .emblem .chain-zero { animation-delay: .8s; }
 @keyframes emblem { from { rotate: -70deg; opacity: 0; } }
 .obi { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 34px; padding: 12px 20px; background: #ebe5d8; color: #0d0b0c; border-block: 6px double #0d0b0c; font: 700 13px var(--mono); text-transform: uppercase; }
-.obi b { font: 26px var(--display); color: var(--red); margin-right: 4px; }
+.obi span:not([lang]) { display: flex; align-items: center; gap: 7px; }
+.obi b { font: 26px/1 var(--display); color: var(--red); }
 .obi [lang="ja"] { font: 800 16px var(--mincho); letter-spacing: .3em; }
 
 /* ---------- titres de section ---------- */
