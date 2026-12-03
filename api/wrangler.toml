@@ -1,0 +1,16 @@
+name = "zero1fi-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_ORIGIN = "https://zero1fi.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zero1fi"
+database_id = "8b5366ef-4600-4b83-891f-cc7bda498328"
+
+[triggers]
+crons = ["12 4 * * *"]
+
+# secrets (jamais dans ce fichier) : wrangler secret put SALT / ADMIN_TOKEN

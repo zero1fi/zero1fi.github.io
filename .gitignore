@@ -1,3 +1,5 @@
 .claude/
 .playwright-mcp/
 audio/
+.wrangler/
+node_modules/
