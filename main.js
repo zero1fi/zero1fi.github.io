@@ -65,38 +65,53 @@ const STATUS = tr(
   { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" },
 );
 
+// Ce qui vient de Lanyard est traité comme non fiable : texte nettoyé et raccourci, identifiants vérifiés,
+// images acceptées seulement depuis les serveurs de Discord et de Spotify. Tout est affiché avec textContent.
+const clean = (value, max = 128) => (typeof value === "string" ? value.replace(/[\p{Cc}‪-‮⁦-⁩]/gu, "").trim().slice(0, max) : "");
+const IMAGE_HOSTS = ["cdn.discordapp.com", "media.discordapp.net", "i.scdn.co"];
+function safeImage(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && IMAGE_HOSTS.includes(u.hostname) ? u.href : "";
+  } catch { return ""; }
+}
+
 function activityImage(a) {
   const img = a.assets?.large_image;
-  if (!img) return "";
-  if (img.startsWith("mp:external/")) return "https://media.discordapp.net/" + img.slice(3);
-  return a.application_id ? `https://cdn.discordapp.com/app-assets/${a.application_id}/${img}.png` : "";
+  if (typeof img !== "string") return "";
+  if (img.startsWith("mp:external/")) return safeImage("https://media.discordapp.net/" + img.slice(3));
+  return /^\d{17,20}$/.test(a.application_id) && /^[\w-]+$/.test(img) ? safeImage(`https://cdn.discordapp.com/app-assets/${a.application_id}/${img}.png`) : "";
 }
 
 function render(d) {
-  const user = d.discord_user;
-  $("d-name").textContent = user.global_name || user.username;
-  $("d-status").dataset.status = d.discord_status;
-  $("d-status").title = STATUS[d.discord_status] || "";
-  $("d-tag").textContent = user.username;
-  $("d-sub").textContent = STATUS[d.discord_status] || "";
-  if (user.avatar) {
-    const src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=512`;
+  const user = d?.discord_user;
+  if (!user || user.id !== discordId) return; // on n'affiche que mon propre compte
+  const username = clean(user.username, 32);
+  const status = Object.hasOwn(STATUS, d.discord_status) ? d.discord_status : "offline";
+  $("d-name").textContent = clean(user.global_name, 32) || username;
+  $("d-status").dataset.status = status;
+  $("d-status").title = STATUS[status];
+  $("d-tag").textContent = username;
+  $("d-sub").textContent = STATUS[status];
+  if (/^(a_)?[0-9a-f]{32}$/.test(user.avatar)) {
+    const src = `https://cdn.discordapp.com/avatars/${discordId}/${user.avatar}.png?size=512`;
     document.querySelectorAll(".js-avatar").forEach((i) => { if (i.src !== src) i.src = src; });
   }
 
-  const custom = d.activities.find((a) => a.type === 4);
-  $("d-custom").textContent = custom?.state || "";
-  $("d-custom").hidden = !custom?.state;
+  const activities = Array.isArray(d.activities) ? d.activities.filter(Boolean) : [];
+  const custom = clean(activities.find((a) => a.type === 4)?.state);
+  $("d-custom").textContent = custom;
+  $("d-custom").hidden = !custom;
 
-  const game = d.activities.find((a) => a.type !== 4 && a.name !== "Spotify");
-  const activity = d.listening_to_spotify
-    ? { kind: tr("Écoute Spotify", "Listening on Spotify"), title: d.spotify.song, text: d.spotify.artist, img: d.spotify.album_art_url }
-    : game && { kind: tr("En ce moment", "Right now"), title: game.name, text: [game.details, game.state].filter(Boolean).join(", "), img: activityImage(game) };
+  const game = activities.find((a) => a.type !== 4 && a.name !== "Spotify");
+  const activity = d.listening_to_spotify && d.spotify
+    ? { kind: tr("Écoute Spotify", "Listening on Spotify"), title: clean(d.spotify.song), text: clean(d.spotify.artist), img: safeImage(d.spotify.album_art_url) }
+    : game && { kind: tr("En ce moment", "Right now"), title: clean(game.name), text: [clean(game.details), clean(game.state)].filter(Boolean).join(", "), img: activityImage(game) };
   $("d-activity").hidden = !activity;
   if (!activity) return;
   $("d-act-kind").textContent = activity.kind;
   $("d-act-title").textContent = activity.title;
-  $("d-act-text").textContent = activity.text || "";
+  $("d-act-text").textContent = activity.text;
   $("d-act-img").hidden = !activity.img;
   if (activity.img) $("d-act-img").src = activity.img;
 }
@@ -104,7 +119,8 @@ function render(d) {
 async function loadDiscord() {
   if (document.hidden) return;
   try {
-    const { success, data } = await (await fetch(`https://api.lanyard.rest/v1/users/${discordId}`)).json();
+    const url = `https://api.lanyard.rest/v1/users/${discordId}`;
+    const { success, data } = await (await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" })).json();
     if (success) render(data);
   } catch {}
 }
