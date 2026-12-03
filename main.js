@@ -2,8 +2,7 @@ const { discordId, github } = window.CONFIG;
 const $ = (id) => document.getElementById(id);
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-// GitHub limite à 60 demandes par heure et par connexion : les réponses sont gardées 1 h,
-// et une ancienne réponse vaut mieux qu'une erreur.
+// api github = 60 req/h, donc cache 1h (et un vieux cache vaut mieux que rien)
 async function gh(path) {
   const key = "gh:" + path;
   let hit;
@@ -21,13 +20,15 @@ async function gh(path) {
   }
 }
 
-// Version et liens de téléchargement direct (sinon le lien vers la page des releases reste).
+// dernière version + liens directs, sinon on garde la page releases
+const mine = (url) => typeof url === "string" && url.startsWith(`https://github.com/${github}/`);
+
 async function releaseInfo(repo) {
   try {
     const release = await gh(`repos/${repo}/releases/latest`);
     document.querySelectorAll(`[data-download="${repo}"]`).forEach((a) => {
       const asset = release.assets.find((x) => new RegExp(a.dataset.match, "i").test(x.name));
-      if (asset) a.href = asset.browser_download_url;
+      if (mine(asset?.browser_download_url)) a.href = asset.browser_download_url;
     });
     const meta = document.querySelector(`.meta[data-repo="${repo}"]`);
     if (meta) meta.textContent = tr("Dernière version : ", "Latest version: ") + release.tag_name;
@@ -40,10 +41,10 @@ async function releaseInfo(repo) {
 async function loadRepos() {
   const list = $("repos");
   try {
-    // Si GitHub refuse, on affiche la copie enregistrée avec le site (repos.json).
+    // github dit non -> repos.json
     const repos = await gh(`users/${github}/repos?per_page=100&sort=pushed`)
       .catch(async () => (await fetch("repos.json")).json());
-    list.replaceChildren(...repos.filter((r) => !r.fork && r.name !== `${github}.github.io`).map((r) => {
+    list.replaceChildren(...repos.filter((r) => !r.fork && r.name !== `${github}.github.io` && mine(r.html_url)).map((r) => {
       const a = document.createElement("a");
       Object.assign(a, { href: r.html_url, target: "_blank", rel: "noopener" });
       const info = document.createElement("div");
@@ -59,14 +60,13 @@ async function loadRepos() {
 }
 loadRepos();
 
-// Discord en direct via Lanyard.
+// discord en live (lanyard)
 const STATUS = tr(
   { online: "En ligne", idle: "Absent", dnd: "Ne pas déranger", offline: "Hors ligne" },
   { online: "Online", idle: "Idle", dnd: "Do not disturb", offline: "Offline" },
 );
 
-// Ce qui vient de Lanyard est traité comme non fiable : texte nettoyé et raccourci, identifiants vérifiés,
-// images acceptées seulement depuis les serveurs de Discord et de Spotify. Tout est affiché avec textContent.
+// on fait pas confiance à ce qui arrive : texte nettoyé, ids vérifiés, images discord/spotify only
 const clean = (value, max = 128) => (typeof value === "string" ? value.replace(/[\p{Cc}‪-‮⁦-⁩]/gu, "").trim().slice(0, max) : "");
 const IMAGE_HOSTS = ["cdn.discordapp.com", "media.discordapp.net", "i.scdn.co"];
 function safeImage(url) {
@@ -132,7 +132,7 @@ if (/^\d{17,20}$/.test(discordId)) {
   setInterval(loadDiscord, 15000);
 }
 
-// Copier le tag Discord.
+// copier le tag
 $("d-copy").addEventListener("click", async () => {
   const button = $("d-copy");
   try {
@@ -146,14 +146,14 @@ $("d-copy").addEventListener("click", async () => {
 
 const animated = document.documentElement.classList.contains("js");
 
-// Défilement fluide (absent si la bibliothèque ne charge pas).
+// scroll fluide si lenis a chargé
 if (animated && window.Lenis) {
   const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -84 } });
   const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
   requestAnimationFrame(frame);
 }
 
-// Barre de lecture, parallaxe de la couverture, grands titres qui glissent et numéro de page.
+// barre de lecture, parallaxe, titres qui glissent, n° de page
 const progress = document.querySelector(".progress");
 const nav = document.querySelector(".nav");
 const folio = $("folio");
@@ -185,8 +185,8 @@ function onScroll() {
 addEventListener("scroll", onScroll, { passive: true });
 paint();
 
-// Les cases entrent en scène quand on arrive dessus. Si la bande-son joue, elles tombent sur le temps.
-// On mesure leur position : un IntersectionObserver ignore les éléments encore masqués par clip-path.
+// apparition des cases au scroll (sur le beat si la musique tourne)
+// pas d'IntersectionObserver : il voit pas les éléments cachés par clip-path
 if (animated) {
   let pending = [...document.querySelectorAll(".anim")];
   const show = (node) => {
@@ -213,7 +213,7 @@ if (animated) {
   reveal();
 }
 
-// Vignettes : changent la vue affichée dans la grande case du projet.
+// vignettes des projets
 document.querySelectorAll(".media").forEach((media) => {
   const views = media.querySelectorAll(".view");
   const buttons = media.querySelectorAll(".thumbs button");
@@ -226,7 +226,7 @@ document.querySelectorAll(".media").forEach((media) => {
   }));
 });
 
-// Le cordon de démarrage : une accélération de moteur, une seule fois par traction.
+// le cordon : vroum
 let revving;
 $("cord").addEventListener("click", () => {
   clearTimeout(revving);
@@ -237,11 +237,11 @@ $("cord").addEventListener("click", () => {
   revving = setTimeout(() => parts.forEach(([node, name]) => node.classList.remove(name)), 950);
 });
 
-// Aoze : comparaison avant / après.
+// aoze avant/après
 document.querySelectorAll(".compare input").forEach((range) =>
   range.addEventListener("input", () => range.parentElement.style.setProperty("--cut", range.value + "%")));
 
-// Cadence : le compteur de clics.
+// compteur de clics cadence
 let clicks = 0;
 $("ball").addEventListener("click", () => {
   $("clicks").textContent = ++clicks;

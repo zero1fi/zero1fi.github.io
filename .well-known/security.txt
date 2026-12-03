@@ -1,0 +1,4 @@
+Contact: mailto:contact@aoze.fr
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://zero1fi.github.io/.well-known/security.txt

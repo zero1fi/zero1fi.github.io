@@ -1,8 +1,7 @@
-// Tout ce que tu peux changer sans toucher au reste du site.
+// mes réglages
 window.CONFIG = {
-  // Ton identifiant Discord (18-19 chiffres) :
-  // Paramètres > Avancés > Mode développeur, puis clic droit sur ton profil > « Copier l'identifiant ».
-  // Pour le statut en direct, il faut aussi avoir rejoint discord.gg/lanyard.
+  // id discord (mode dev > clic droit sur le profil > copier l'identifiant)
+  // le statut live marche que si on est sur discord.gg/lanyard
   discordId: "1517961101927514143",
 
   github: "zero1fi",

@@ -36,3 +36,7 @@ footer { padding: 34px 0 48px; font-weight: 900; text-align: center; }
   td { border: 0; padding: 6px 10px; }
   td::before { content: attr(data-label); display: block; font-weight: 900; font-size: 12px; color: var(--grey); }
 }
+.lost { margin-top: 14vh; text-align: center; }
+.lost .num { margin-inline: auto; }
+.lost p { margin-top: 16px; }
+.lost .back { display: inline-block; }

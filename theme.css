@@ -20,7 +20,7 @@ html[data-theme="dark"] :is(.index a:hover, .repos a:hover) { background: #e6e0d
 html[data-theme="dark"] .logo { background: #000; color: #fbf8f1; }
 
 /* Barre de défilement */
-html[data-theme="dark"]::-webkit-scrollbar-track { background: #121013 radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.5px) 0 0 / 6px 6px; border-left-color: #000; }
+html[data-theme="dark"] { --track: #121013; --track-dot: rgba(255,255,255,.22); }
 @supports not selector(::-webkit-scrollbar) { html[data-theme="dark"] { scrollbar-color: #d3141c #121013; } }
 
 /* Bouton clair / sombre */

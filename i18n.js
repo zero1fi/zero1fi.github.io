@@ -1,6 +1,5 @@
-// Langue : français si le navigateur est en français, anglais sinon.
-// « ?lang=en » ou « ?lang=fr » dans l'adresse force une langue.
-// Chaque texte porte sa version anglaise dans la page : data-en, data-en-alt, data-en-label.
+// fr si le navigateur est en fr, sinon en. ?lang=fr / ?lang=en pour forcer
+// les textes anglais sont dans les attributs data-en*
 (() => {
   const forced = new URLSearchParams(location.search).get("lang");
   const preferred = forced || (navigator.languages && navigator.languages[0]) || navigator.language || "fr";

@@ -199,7 +199,7 @@ h1 .r { color: #0d0b0c; text-shadow: .035em .035em 0 #ebe5d8; }
 .on-red .btn { box-shadow: 4px 4px 0 #0d0b0c; }
 .on-red a.btn:hover { background: #0d0b0c; border-color: #0d0b0c; }
 .ch-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 0 24px; margin-bottom: 42px; }
-.ch-num { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.ch-num { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-bottom: 6px; white-space: nowrap; }
 .ch-num [lang="ja"] { background: var(--red); color: #fff; padding: 2px 14px; font: 800 18px var(--mincho); }
 .on-red .ch-num [lang="ja"] { background: #0d0b0c; }
 .ch-num small { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .2em; }
@@ -448,7 +448,7 @@ body.revving main { animation: quake .09s linear 6; }
   .ch-title { grid-column: 1 / -1; font-size: 23vw; }
   .blueprint .ch-title { font-size: 21vw; }
   .ch-kind { grid-column: 1 / -1; }
-  .ch-head .sfx { grid-column: 2; grid-row: 1; font-size: 34px; }
+  .ch-head .sfx { grid-column: 2; grid-row: 1; font-size: min(34px, 8.4vw); }
   .ch-num { grid-column: 1; grid-row: 1; }
   #ch-aoze .media, #ch-zero .media, #ch-gramtele .media { margin-inline: -16px; width: auto; }
   #ch-aoze .viewer, #ch-zero .viewer, #ch-gramtele .viewer { border-inline: 0; rotate: 0deg; box-shadow: none; }
@@ -475,6 +475,8 @@ body.revving main { animation: quake .09s linear 6; }
   .foot-bar { justify-content: center; }
   .foot-bar nav { justify-content: center; }
   .player { left: 10px; bottom: 10px; }
+  /* sur la couverture il y a déjà le bouton son, la carte cachait les autres boutons */
+  .player.on-cover[data-state="ask"] { visibility: hidden; }
   .p-card { box-shadow: 4px 4px 0 var(--red); }
   .p-volume { display: none; }
   #sound-start { flex: 0 0 auto; }

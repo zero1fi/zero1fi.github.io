@@ -1,7 +1,8 @@
-// Thème clair par défaut ; le sombre est un choix du visiteur, retenu dans son navigateur.
-// Chargé dans <head> pour appliquer le choix avant le premier affichage.
+// clair par défaut. chargé dans le <head> pour éviter le flash
 (() => {
   const root = document.documentElement;
+  // pas d'affichage dans l'iframe d'un autre site
+  if (window.top !== window.self) { root.style.display = "none"; return; }
   const apply = (dark) => {
     if (dark) root.dataset.theme = "dark";
     else delete root.dataset.theme;
@@ -27,7 +28,7 @@
       const dark = root.dataset.theme !== "dark";
       const change = () => { apply(dark); show(); };
       try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
-      // La nouvelle page arrive en balayage, quand le navigateur le permet.
+      // transition en balayage si le navigateur sait faire
       if (document.startViewTransition) document.startViewTransition(change);
       else change();
     });

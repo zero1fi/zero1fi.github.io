@@ -1,6 +1,5 @@
-// Bande-son : « in the pool » (The Dreamer Piano), lue par le lecteur officiel YouTube.
-// Rien n'est demandé à YouTube avant l'accord du visiteur ; ensuite la musique démarre à chaque visite,
-// jusqu'à ce qu'il la coupe. Le site suit le rythme grâce au relevé de track.js.
+// « in the pool » (The Dreamer Piano) via le lecteur youtube.
+// rien n'est chargé avant que la personne accepte. le beat vient de track.js
 (() => {
   const track = window.ZERO_TRACK;
   const $ = (id) => document.getElementById(id);
@@ -13,7 +12,7 @@
   const links = chain.querySelectorAll(".links, .rivets");
   const redfield = document.querySelector(".redfield");
 
-  // le rythme partagé avec le reste du site : les apparitions attendent le prochain temps fort
+  // partagé avec main.js pour caler les apparitions
   const beat = (window.zbeat = { playing: false, queue: [] });
   const release = () => { beat.queue.splice(0).forEach((show) => show()); };
 
@@ -43,7 +42,7 @@
     }
   }
 
-  // position dans le morceau : YouTube la rafraîchit par à-coups, on complète entre deux
+  // youtube donne le temps par à-coups, on interpole
   function position(now) {
     const t = yt.getCurrentTime();
     if (t !== clock) { clock = t; stamp = now; }
@@ -62,7 +61,7 @@
     last = t;
     pulse *= 0.9;
 
-    // la chaîne tourne plus vite quand le morceau monte ; elle se gonfle sur les temps forts
+    // la chaîne accélère avec le son et pulse sur le beat
     travelled -= 0.4 + level * 4.5;
     links.forEach((l) => { l.style.strokeDashoffset = travelled; });
     chain.style.setProperty("--beat-scale", (1 + pulse * 0.035 + level * 0.015).toFixed(4));
@@ -74,7 +73,7 @@
     frame = requestAnimationFrame(tick);
   }
 
-  // si le navigateur refuse le son automatique, la musique part au premier geste
+  // autoplay bloqué -> on lance au premier clic/touche
   const GESTURES = ["pointerup", "keydown", "touchend"];
   function onGesture(event) {
     if (event.target.closest?.("#player, #sound-start")) return;
@@ -119,7 +118,7 @@
     });
   }
 
-  // couper ferme le lecteur : YouTube n'autorise pas la lecture d'un lecteur caché
+  // couper = fermer : youtube interdit un lecteur caché
   function close() {
     wanted = false;
     stopWaiting();
@@ -137,7 +136,7 @@
   start.addEventListener("click", () => (beat.playing ? refuse() : accept()));
   volume.addEventListener("input", () => { if (ready) yt.setVolume(Number(volume.value)); });
 
-  // en arrière-plan le son s'arrête, puis reprend au retour
+  // onglet caché = pause
   let interrupted = false;
   document.addEventListener("visibilitychange", () => {
     if (!ready) return;
