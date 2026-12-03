@@ -10,7 +10,7 @@
 
   document.documentElement.lang = "en";
   document.title = "ZERO1FI, volume 01";
-  document.querySelector('meta[name="description"]').content = "Yo, I'm zero. My apps, my sites and my game: free, made in France.";
+  document.querySelector('meta[name="description"]').content = "Hey, I'm zero. I've made some apps, some sites and a game, and it's all free.";
   document.querySelectorAll("[data-en]").forEach((n) => { n.innerHTML = n.dataset.en; });
   document.querySelectorAll("[data-en-alt]").forEach((n) => { n.alt = n.dataset.enAlt; });
   document.querySelectorAll("[data-en-label]").forEach((n) => { n.setAttribute("aria-label", n.dataset.enLabel); });

@@ -30,7 +30,7 @@
   function reflect(playing) {
     beat.playing = playing;
     player.classList.toggle("playing", playing);
-    start.textContent = playing ? tr("❚❚ Couper le son", "❚❚ Sound off") : tr("▶ Avec le son", "▶ With sound");
+    start.textContent = playing ? tr("❚❚ Couper le son", "❚❚ Sound off") : tr("▶ Mettre le son", "▶ Sound on");
     cancelAnimationFrame(frame);
     if (playing) {
       stopWaiting();
