@@ -377,7 +377,8 @@
           </button>
         </div>
 
-        <div class="wall" id="wall" aria-live="off"></div>
+        <ul class="wall" id="wall"></ul>
+        <p class="wall-more"><button type="button" class="btn" id="more" hidden data-en="See more">Voir plus</button></p>
         <p class="wall-empty" id="wall-empty" hidden data-en="No messages yet. Be the first.">Y'a pas encore de message. Sois la première personne.</p>
 
         <form class="write anim rise" id="write" novalidate>
@@ -418,6 +419,12 @@
       <span>© 2026 zero</span>
     </nav>
   </footer>
+
+  <aside class="ticker" id="ticker" hidden aria-label="Courrier des lecteurs" data-en-label="Reader mail">
+    <button type="button" class="t-love" id="t-love" aria-pressed="false" aria-label="J'aime" data-en-label="Like"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C6 20.5 2 15.6 2 9.8 2 5.5 5.3 2 9.4 2c2.7 0 5.1 1.5 6.6 3.9C17.500 3.500 19.900 2 22.600 2 26.700 2 30 5.500 30 9.800 30 15.600 26 20.500 16 28Z"/></svg><b id="t-likes">0</b><span class="boom" aria-hidden="true" lang="ja">ドン!</span></button>
+    <div class="t-roll" id="t-roll"></div>
+    <a class="t-write" href="#write"><span data-en="Write">Écrire</span></a>
+  </aside>
 
   <aside class="player" id="player" hidden aria-label="Bande-son" data-en-label="Soundtrack">
     <button type="button" class="p-idle" id="sound-idle" hidden aria-label="Lancer la bande-son" data-en-label="Play the soundtrack"><span aria-hidden="true">♪</span></button>

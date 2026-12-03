@@ -3,7 +3,10 @@
   const api = window.CONFIG.api;
   if (!api) return;
   const $ = (id) => document.getElementById(id);
-  const section = $("courrier"), wall = $("wall"), love = $("love"), form = $("write"), note = $("write-note");
+  const section = $("courrier"), wall = $("wall"), form = $("write"), note = $("write-note");
+  const ticker = $("ticker"), roll = $("t-roll");
+  const hearted = [$("love"), $("t-love")];
+  let latest = [], shown = 9, width = 0;
 
   const ERRORS = {
     forbidden_words: tr("Y'a des mots interdits dans ton message.", "Your message has forbidden words."),
@@ -36,63 +39,84 @@
 
   function hearts({ likes, liked }) {
     $("likes").textContent = likes;
-    love.setAttribute("aria-pressed", String(liked));
+    $("t-likes").textContent = likes;
+    hearted.forEach((b) => b.setAttribute("aria-pressed", String(liked)));
     $("love-label").textContent = liked ? tr("Merci !", "Thanks!") : tr("J'aime", "Like");
   }
 
   const when = (at) => new Date(at).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short" });
 
-  function card(c) {
-    const li = document.createElement("li");
-    const text = document.createElement("p");
-    const by = document.createElement("small");
-    text.textContent = c.text;
-    by.textContent = `${c.name} · ${when(c.at)}`;
-    li.append(text, by);
-    return li;
+  function make(tag, text, cls) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
   }
 
-  // une ligne qui défile ; la copie sert à boucler sans trou
-  function row(items, reverse) {
-    const track = document.createElement("div");
-    track.className = "track-row" + (reverse ? " reverse" : "");
+  // le mur : les plus récents d'abord
+  function wallUp() {
+    wall.replaceChildren(...latest.slice(0, shown).map((c) => {
+      const li = document.createElement("li");
+      li.append(make("b", c.name), make("p", c.text), make("time", when(c.at)));
+      return li;
+    }));
+    $("more").hidden = latest.length <= shown;
+    $("wall-empty").hidden = latest.length > 0;
+  }
+
+  // le bandeau en bas d'écran : on répète jusqu'à remplir la largeur, puis une copie pour boucler
+  function tick() {
+    const items = latest.slice(0, 30).map((c) => {
+      const li = document.createElement("li");
+      li.append(make("b", c.name), make("span", c.text));
+      return li;
+    });
+    if (!items.length) items.push(make("li", tr("Pas encore de message, lance le premier", "No messages yet, start it off")));
     const list = document.createElement("ul");
-    list.append(...items.map(card));
+    list.append(...items);
+    roll.replaceChildren(list);
+    for (let i = 0; i < 20 && list.offsetWidth < roll.clientWidth; i++) {
+      list.append(...items.map((li) => {
+        const again = li.cloneNode(true);
+        again.setAttribute("aria-hidden", "true");
+        return again;
+      }));
+    }
     const copy = list.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
-    track.append(list, copy);
-    track.style.setProperty("--time", items.length * 7 + "s");
-    return track;
+    roll.append(copy);
+    roll.style.setProperty("--time", list.offsetWidth / 60 + "s"); // 60 px par seconde
+    width = roll.clientWidth;
   }
 
   function show(comments) {
-    $("wall-empty").hidden = comments.length > 0;
-    wall.classList.toggle("still", comments.length < 5);
-    if (comments.length < 5) {
-      const list = document.createElement("ul");
-      list.append(...comments.map(card));
-      wall.replaceChildren(list);
-    } else if (comments.length < 12) {
-      wall.replaceChildren(row(comments, false));
-    } else {
-      wall.replaceChildren(row(comments.filter((_, i) => i % 2 === 0), false), row(comments.filter((_, i) => i % 2), true));
-    }
+    latest = comments;
+    wallUp();
+    tick();
   }
 
-  love.addEventListener("click", async () => {
-    const liked = love.getAttribute("aria-pressed") !== "true";
-    love.disabled = true;
+  $("more").addEventListener("click", () => {
+    shown += 9;
+    wallUp();
+    dispatchEvent(new Event("resize"));
+  });
+
+  addEventListener("resize", () => { if (!ticker.hidden && roll.clientWidth !== width) tick(); });
+
+  hearted.forEach((button) => button.addEventListener("click", async () => {
+    const liked = button.getAttribute("aria-pressed") !== "true";
+    hearted.forEach((b) => { b.disabled = true; });
     try {
       const data = await call("/like", { liked });
       if (data.ok) {
         hearts(data);
-        love.classList.remove("hit-it");
-        void love.offsetWidth;
-        if (liked) love.classList.add("hit-it");
+        button.classList.remove("hit-it");
+        void button.offsetWidth;
+        if (liked) button.classList.add("hit-it");
       } else $("love-label").textContent = tr("Doucement !", "Slow down!");
     } catch {}
-    love.disabled = false;
-  });
+    hearted.forEach((b) => { b.disabled = false; });
+  }));
 
   form.elements.text.addEventListener("input", () => { $("count").textContent = `${form.elements.text.value.length} / 240`; });
 
@@ -123,15 +147,20 @@
   });
 
   async function start() {
+    document.body.classList.add("has-ticker"); // la place est réservée tout de suite
     try {
       const [stats, mail] = await Promise.all([call("/visit", {}), call("/comments")]);
-      if (!stats.ok || !mail.ok) return;
+      if (!stats.ok || !mail.ok) throw new Error();
       section.hidden = false;
+      ticker.hidden = false;
       digits(stats.views);
       hearts(stats);
       show(mail.comments);
+      document.fonts.ready.then(tick); // les largeurs changent quand les polices arrivent
       dispatchEvent(new Event("resize")); // pour que main.js voie les nouvelles cases
-    } catch {} // api en panne : la section reste cachée
+    } catch {
+      document.body.classList.remove("has-ticker"); // api en panne : rien ne s'affiche
+    }
   }
   start();
 })();
