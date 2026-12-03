@@ -5,4 +5,7 @@ window.CONFIG = {
   discordId: "1517961101927514143",
 
   github: "zero1fi",
+
+  // adresse du worker (dossier api/). vide = pas de section vues/likes/commentaires
+  api: "https://zero1fi-api.zero1fi.workers.dev",
 };
