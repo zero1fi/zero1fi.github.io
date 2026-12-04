@@ -14,9 +14,9 @@
 .love[aria-pressed="true"] svg { fill: var(--red); }
 .love .boom, .t-love .boom { position: absolute; right: -26px; top: -30px; font: 400 40px var(--brush); color: var(--red); -webkit-text-stroke: 2px #0d0b0c; paint-order: stroke fill; opacity: 0; pointer-events: none; }
 .love.hit-it svg, .t-love.hit-it svg { animation: thump .45s var(--snap); }
-.love.hit-it .boom, .t-love.hit-it .boom { animation: hit .8s ease-out; }
+.love.hit-it .boom, .t-love.hit-it .boom { animation: love-boom .8s ease-out; }
 @keyframes thump { 40% { scale: 1.45; rotate: -10deg; } }
-@keyframes hit { 0% { opacity: 1; scale: .5; } 70% { opacity: 1; } 100% { opacity: 0; scale: 1.2; translate: 6px -26px; } }
+@keyframes love-boom { 0% { opacity: 1; scale: .5; } 70% { opacity: 1; } 100% { opacity: 0; scale: 1.2; translate: 6px -26px; } }
 
 /* messages : des cases de manga, comme la fiche discord */
 .wall { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 42px 30px; margin-bottom: 48px; padding-top: 14px; }
