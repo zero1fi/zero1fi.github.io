@@ -24,7 +24,7 @@
 
 | | |
 |---|---|
-| 📖 **Les chapitres** | Aoze, Windows Ultimate, Gramtele, Zero Client, Cadence… avec captures et avant / après. |
+| 📖 **Les chapitres** | Épure, Aoze, Windows Ultimate, Gramtele, Zero Client, Cadence… avec captures et avant / après. |
 | 💬 **Le courrier des lecteurs** | Vues, likes et messages, via un petit worker Cloudflare. |
 | 🎧 **La bande-son** | Musique optionnelle (lecteur YouTube chargé seulement si tu acceptes), synchronisée sur le beat. |
 | 🌗 **Mode nuit** | Le papier devient nuit, l'encre devient claire. |
