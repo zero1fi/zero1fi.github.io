@@ -1,16 +1,50 @@
-# zero, le portfolio
+<div align="center">
 
-Mon site : mes applis, mes sites et mon jeu, façon manga.
+<a href="https://zero1fi.github.io/"><img src="assets/readme-banner.svg" width="100%" alt="ZERO, VOL.01 — le portfolio, façon manga" /></a>
 
-**https://zero1fi.github.io/**
+[![Lire le volume](https://img.shields.io/badge/lire_le_volume-zero1fi.github.io-d3141c?style=for-the-badge&labelColor=0d0b0c)](https://zero1fi.github.io/)
+[![HTML CSS JS](https://img.shields.io/badge/HTML·CSS·JS-pas_de_build-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](#目次--pour-my-retrouver)
+[![Cloudflare Workers](https://img.shields.io/badge/API-Cloudflare_Workers-ebe5d8?style=for-the-badge&labelColor=0d0b0c&logo=cloudflareworkers&logoColor=ebe5d8)](#開発記録--vues-likes-messages)
 
-HTML, CSS, JS, pas de build. Les vues, likes et messages passent par un petit worker Cloudflare (`api/`).
+<br />
+
+<a href="https://zero1fi.github.io/"><img src="assets/og.png" width="820" alt="Aperçu du site zero1fi.github.io" /></a>
+
+</div>
+
+<br />
+
+> [!NOTE]
+> **Mon site, en volume relié.** Mes applis, mes sites et mon jeu, présentés comme les chapitres d'un manga : trames, bulles, onomatopées et un mode nuit.
+> *My portfolio, drawn like a manga volume. French first, English with `?lang=en`.*
+
+<p align="center"><img src="assets/readme-divider.svg" width="100%" alt="" /></p>
+
+## 第一話 — Ce qu'il y a dedans
+
+| | |
+|---|---|
+| 📖 **Les chapitres** | Aoze, Windows Ultimate, Gramtele, Zero Client, Cadence… avec captures et avant / après. |
+| 💬 **Le courrier des lecteurs** | Vues, likes et messages, via un petit worker Cloudflare. |
+| 🎧 **La bande-son** | Musique optionnelle (lecteur YouTube chargé seulement si tu acceptes), synchronisée sur le beat. |
+| 🌗 **Mode nuit** | Le papier devient nuit, l'encre devient claire. |
+| 🇬🇧 **FR / EN** | Français par défaut, anglais avec `?lang=en`. |
+
+<p align="center"><img src="assets/readme-divider.svg" width="100%" alt="" /></p>
+
+## 第二話 — Lancer en local
+
+HTML, CSS, JS, pas de build.
 
 ```
 python -m http.server 5188
 ```
 
-## Pour m'y retrouver
+<p align="center"><img src="assets/readme-divider.svg" width="100%" alt="" /></p>
+
+## 第三話 — Notes de dev
+
+### 目次 — Pour m'y retrouver
 
 - `config.js` : id Discord et compte GitHub
 - textes anglais : attributs `data-en` dans la page (`?lang=en` pour voir)
@@ -19,7 +53,7 @@ python -m http.server 5188
 - `audio.js` : la musique (lecteur YouTube, chargé seulement si on accepte). `track.js` = le beat, à refaire si je change de morceau
 - les animations restent toujours actives, c'est voulu
 
-## Vues, likes, messages
+### 開発記録 — Vues, likes, messages
 
 Tester en local (base en mémoire, rien à installer, Node 22+) :
 
@@ -51,4 +85,12 @@ Si j'ajoute un service externe : l'autoriser dans la CSP d'`index.html` et mettr
 gh api "users/zero1fi/repos?per_page=100&sort=pushed" --jq '[.[] | select(.fork==false and .name!="zero1fi.github.io") | {name,html_url,description,language,stargazers_count}]' > repos.json
 ```
 
-Tous droits réservés, voir `LICENSE`.
+<p align="center"><img src="assets/readme-divider.svg" width="100%" alt="" /></p>
+
+<a href="https://zero1fi.github.io/"><img src="assets/readme-end.svg" width="100%" alt="To be continued" /></a>
+
+<div align="center">
+
+<sub>Tous droits réservés, voir <a href="LICENSE">LICENSE</a>. Fait par <a href="https://github.com/zero1fi">zero</a>.</sub>
+
+</div>
