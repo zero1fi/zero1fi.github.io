@@ -3,7 +3,7 @@
 <a href="https://zero1fi.github.io/"><img src="assets/readme-banner.svg" width="100%" alt="ZERO, VOL.01 — le portfolio, façon manga" /></a>
 
 [![Lire le volume](https://img.shields.io/badge/lire_le_volume-zero1fi.github.io-d3141c?style=for-the-badge&labelColor=0d0b0c)](https://zero1fi.github.io/)
-[![HTML CSS JS](https://img.shields.io/badge/HTML·CSS·JS-pas_de_build-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](#目次--pour-my-retrouver)
+[![HTML CSS JS](https://img.shields.io/badge/HTML_CSS_JS-pas_de_build-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](#目次--pour-my-retrouver)
 [![Cloudflare Workers](https://img.shields.io/badge/API-Cloudflare_Workers-ebe5d8?style=for-the-badge&labelColor=0d0b0c&logo=cloudflareworkers&logoColor=ebe5d8)](#開発記録--vues-likes-messages)
 
 <br />
